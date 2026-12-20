@@ -30,18 +30,21 @@
     },
 
     'data': [
-        'security/ir.model.access.csv',
-        'views/employee_view.xml',
-        'views/doctors.xml',
-        'data/sequences.xml',
-        'security/security.xml',
-        'wizards/add_appointment.xml',
-        'views/patients.xml',
-        'views/appointments.xml',
-        'views/prescription_views.xml',
-        'views/product_template_views.xml',
-        'views/menus.xml',
-        'reports/appointment_report_templates.xml',
-        'reports/appointment_report_action.xml',
-    ],
+    'security/ir.model.access.csv',
+    'security/security.xml',
+    'data/sequences.xml',
+
+    'views/employee_view.xml',
+    'views/doctors.xml',
+    'wizards/add_appointment.xml',
+    'views/patients.xml',
+    'views/appointments.xml',
+    'views/prescription_views.xml',
+    'views/product_template_views.xml',
+
+    'reports/appointment_report_templates.xml',
+    'reports/appointment_report_action.xml',
+
+    'views/menus.xml',
+],
 }

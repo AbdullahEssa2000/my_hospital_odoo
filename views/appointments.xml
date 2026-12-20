@@ -85,7 +85,6 @@
             <search>
                 <field name="name" />
                 <field name="patient_id" />
-                <field name="patient_age" />
                 <field name="doctor_id"/>
                 <field name="notes" />
                 <field name="app_date" />
@@ -98,7 +97,7 @@
     </record>
 
 
-    <record id="my_hospital.action_appointments" model="ir.actions.act_window">
+    <record id="action_appointments" model="ir.actions.act_window">
         <field name="name">appointments</field>
         <field name="res_model">the.appointments</field>
         <field name="view_mode">list,form</field>

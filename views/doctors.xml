@@ -8,12 +8,4 @@
         <field name="domain">[('is_doctor', '=', True)]</field>
     </record>
 
-    <menuitem
-        id="hospital_doctors"
-        name="Doctors"
-        parent="hospital_resources"
-        sequence="0"
-        action="action_hospital_doctors"
-    />
-
 </odoo>

@@ -15,6 +15,13 @@
     />
 
     <menuitem
+        id="hospital_doctors"
+        name="Doctors"
+        parent="hospital_resources"
+        sequence="0"
+        action="my_hospital.action_hospital_doctors"
+    />
+    <menuitem
         id="hospital_patient"
         name="Patient"
         parent="hospital_resources"
@@ -107,37 +114,7 @@
         action="point_of_sale.action_pos_config_kanban"
     />
 
-    <!-- Payroll -->
-    <menuitem
-        id="hospital_payroll"
-        name="Payroll"
-        parent="hospital_root"
-        sequence="7"
-    />
 
-    <menuitem
-        id="hospital_payroll_payslips"
-        name="Payslips"
-        parent="hospital_payroll"
-        sequence="1"
-        action="my_payroll.action_my_payroll_payslips"
-    />
-
-    <menuitem
-        id="hospital_payroll_payments"
-        name="Payments"
-        parent="hospital_payroll"
-        sequence="2"
-        action="my_payroll.action_my_payroll_payments"
-    />
-
-    <menuitem
-        id="hospital_payroll_salary_rules"
-        name="Salary Rules"
-        parent="hospital_payroll"
-        sequence="3"
-        action="my_payroll.action_my_payroll_salary_rules"
-    />
 
         <!-- CRM -->
     <menuitem
