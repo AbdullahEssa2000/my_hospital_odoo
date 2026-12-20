@@ -78,6 +78,26 @@
         </field>
     </record>
 
+    <record id="appointment_search" model="ir.ui.view">
+        <field name="name">the.appointments.search</field>
+        <field name="model">the.appointments</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="patient_id" />
+                <field name="patient_age" />
+                <field name="doctor_id"/>
+                <field name="notes" />
+                <field name="app_date" />
+                <field name="state" />
+
+                <filter name="state" string="Done" domain="[('state','=','done')]"/>
+                <filter name="group_doctors" string="doctor" context="{'group_by': 'doctor_id'}"/>
+            </search>
+        </field>
+    </record>
+
+
     <record id="my_hospital.action_appointments" model="ir.actions.act_window">
         <field name="name">appointments</field>
         <field name="res_model">the.appointments</field>

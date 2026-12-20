@@ -20,6 +20,7 @@
         parent="hospital_resources"
         sequence="1"
         action="my_hospital.action_patients"
+
     />
 
     <menuitem

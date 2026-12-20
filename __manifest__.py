@@ -5,8 +5,8 @@
     'description': """
           using this module for complete manage your hospital and get good reports 
     """,
-    'author': "alMohamady",
-    'website': "https://www.alMohamady.com",
+    'author': "Abdullah Essa",
+    'website': "https://www.linkedin.com/in/abdullah-essa-224750450/",
     'category': 'Uncategorized',
     'version': '0.1.1',
 
@@ -41,5 +41,7 @@
         'views/prescription_views.xml',
         'views/product_template_views.xml',
         'views/menus.xml',
+        'reports/appointment_report_templates.xml',
+        'reports/appointment_report_action.xml',
     ],
 }

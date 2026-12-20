@@ -59,11 +59,22 @@
             <list>
                 <field name="name"/>
                 <field name="appointment_id"/>
-                <field name="appointment_date"/>
-                <field name="patient_id"/>
-                <field name="doctor_id"/>
+                <field name="appointment_date" optional="1"/>
+                <field name="patient_id" optional="1"/>
+                <field name="doctor_id" optional="1"/>
             </list>
 
+        </field>
+    </record>
+
+     <record id="view_prescription_search" model="ir.ui.view">
+        <field name="name">the.prescription.search</field>
+        <field name="model">the.prescription</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="doctor_id"/>
+                <field name="patient_id"/>
+            </search>
         </field>
     </record>
 

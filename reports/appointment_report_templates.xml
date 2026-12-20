@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ====================================== -->
+    <!-- Custom External Layout                -->
+    <!-- ====================================== -->
+
+    <template id="external_layout_my_hospital"
+              inherit_id="web.external_layout_standard"
+              primary="True">
+
+        <xpath expr="//div[contains(@t-attf-class, 'header')]"
+               position="replace">
+
+            <div t-attf-class="header o_company_#{company.id}_layout">
+
+                <table class="table-borderless w-100">
+                    <tr>
+                        <td class="align-top" style="width: 120px;">
+                            <img
+                                src="/my_hospital/static/description/icon.png"
+                                alt="My Hospital Logo"
+                                style="width: 90px; height: auto;"
+                            />
+                        </td>
+
+                        <td class="align-middle text-start">
+                            <h3 style="
+                                margin: 0;
+                                color: #263445;
+                                font-weight: bold;
+                            ">
+                                MY HOSPITAL
+                            </h3>
+
+                            <p style="
+                                margin: 4px 0 0 0;
+                                color: #777777;
+                                font-size: 12px;
+                            ">
+                                Hospital Management System
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <hr style="
+                    border: 0;
+                    border-top: 2px solid #263445;
+                    margin-top: 12px;
+                "/>
+
+            </div>
+
+        </xpath>
+
+    </template>
+
+
+    <!-- ====================================== -->
+    <!-- Appointment Report                    -->
+    <!-- ====================================== -->
+
+    <template id="appointment_report_template">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="appointment">
+
+                <t t-set="company" t-value="res_company"/>
+                <t t-set="o" t-value="appointment"/>
+
+                <t t-call="my_hospital.external_layout_my_hospital">
+
+                    <div class="page"
+                         dir="ltr"
+                         style="
+                            font-family: sans-serif;
+                            color: #263445;
+                         ">
+
+                        <!-- Report Title -->
+
+                        <div style="
+                            text-align: center;
+                            margin-bottom: 25px;
+                        ">
+                            <h2 style="
+                                color: #263445;
+                                font-size: 22px;
+                                font-weight: bold;
+                                margin: 0;
+                            ">
+                                APPOINTMENT REPORT
+                            </h2>
+
+                            <p style="
+                                color: #777777;
+                                font-size: 12px;
+                                margin-top: 5px;
+                            ">
+                                Appointment Information
+                            </p>
+                        </div>
+
+
+                        <!-- Appointment Details -->
+
+                        <h4 style="
+                            background-color: #263445;
+                            color: white;
+                            padding: 9px;
+                            font-size: 14px;
+                            margin-bottom: 0;
+                        ">
+                            Appointment Details
+                        </h4>
+
+                        <table style="
+                            width: 100%;
+                            border-collapse: collapse;
+                            table-layout: fixed;
+                            margin-bottom: 20px;
+                            font-size: 13px;
+                        ">
+
+                            <tbody>
+
+                                <tr>
+                                    <th style="
+                                        width: 30%;
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        background-color: #f2f4f7;
+                                        text-align: left;
+                                    ">
+                                        Appointment Reference
+                                    </th>
+
+                                    <td style="
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        text-align: left;
+                                    ">
+                                        <span t-field="appointment.name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th style="
+                                        width: 30%;
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        background-color: #f2f4f7;
+                                        text-align: left;
+                                    ">
+                                        Appointment Date
+                                    </th>
+
+                                    <td style="
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        text-align: left;
+                                    ">
+                                        <span t-field="appointment.app_date"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th style="
+                                        width: 30%;
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        background-color: #f2f4f7;
+                                        text-align: left;
+                                    ">
+                                        Status
+                                    </th>
+
+                                    <td style="
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        text-align: left;
+                                    ">
+                                        <span t-field="appointment.state"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+
+                        <!-- Patient Information -->
+
+                        <h4 style="
+                            background-color: #263445;
+                            color: white;
+                            padding: 9px;
+                            font-size: 14px;
+                            margin-bottom: 0;
+                        ">
+                            Patient Information
+                        </h4>
+
+                        <table style="
+                            width: 100%;
+                            border-collapse: collapse;
+                            table-layout: fixed;
+                            margin-bottom: 20px;
+                            font-size: 13px;
+                        ">
+
+                            <tbody>
+
+                                <tr>
+                                    <th style="
+                                        width: 30%;
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        background-color: #f2f4f7;
+                                        text-align: left;
+                                    ">
+                                        Patient Name
+                                    </th>
+
+                                    <td style="
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        text-align: left;
+                                    ">
+                                        <span t-field="appointment.patient_id"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th style="
+                                        width: 30%;
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        background-color: #f2f4f7;
+                                        text-align: left;
+                                    ">
+                                        Patient Age
+                                    </th>
+
+                                    <td style="
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        text-align: left;
+                                    ">
+                                        <span t-field="appointment.patient_age"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+
+                        <!-- Doctor Information -->
+
+                        <h4 style="
+                            background-color: #263445;
+                            color: white;
+                            padding: 9px;
+                            font-size: 14px;
+                            margin-bottom: 0;
+                        ">
+                            Doctor Information
+                        </h4>
+
+                        <table style="
+                            width: 100%;
+                            border-collapse: collapse;
+                            table-layout: fixed;
+                            margin-bottom: 20px;
+                            font-size: 13px;
+                        ">
+
+                            <tbody>
+
+                                <tr>
+                                    <th style="
+                                        width: 30%;
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        background-color: #f2f4f7;
+                                        text-align: left;
+                                    ">
+                                        Doctor Name
+                                    </th>
+
+                                    <td style="
+                                        border: 1px solid #dee2e6;
+                                        padding: 9px;
+                                        text-align: left;
+                                    ">
+                                        <span t-field="appointment.doctor_id"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+
+                        <!-- Patient Notes -->
+
+                        <h4 style="
+                            background-color: #263445;
+                            color: white;
+                            padding: 9px;
+                            font-size: 14px;
+                            margin-bottom: 0;
+                        ">
+                            Patient Notes
+                        </h4>
+
+                        <div style="
+                            border: 1px solid #dee2e6;
+                            padding: 12px;
+                            min-height: 45px;
+                            margin-bottom: 20px;
+                            font-size: 13px;
+                        ">
+
+                            <t t-if="appointment.notes">
+                                <span t-field="appointment.notes"/>
+                            </t>
+
+                            <t t-else="">
+                                <span style="color: #999999;">
+                                    No notes provided.
+                                </span>
+                            </t>
+
+                        </div>
+
+
+                        <!-- Doctor Notes -->
+
+                        <h4 style="
+                            background-color: #263445;
+                            color: white;
+                            padding: 9px;
+                            font-size: 14px;
+                            margin-bottom: 0;
+                        ">
+                            Doctor Notes
+                        </h4>
+
+                        <div style="
+                            border: 1px solid #dee2e6;
+                            padding: 12px;
+                            min-height: 45px;
+                            font-size: 13px;
+                        ">
+
+                            <t t-if="appointment.doctor_notes">
+                                <span t-field="appointment.doctor_notes"/>
+                            </t>
+
+                            <t t-else="">
+                                <span style="color: #999999;">
+                                    No doctor notes provided.
+                                </span>
+                            </t>
+
+                        </div>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
